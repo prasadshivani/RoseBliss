@@ -73,6 +73,9 @@ const postLogin = async (req, res) => {
         role: existingUser.role,
       },
       process.env.JWT_SECRET,
+      {
+        expiresIn: "7d",
+      },
     );
 
     return res.status(200).json({
