@@ -1,4 +1,4 @@
-const Wishlist = require("../models/wishlist");
+const Wishlist = require("../models/wwishlist");
 
 // Add Product To Wishlist
 const addWishlist = async (req, res) => {
