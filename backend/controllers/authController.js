@@ -73,9 +73,6 @@ const postLogin = async (req, res) => {
         role: existingUser.role,
       },
       process.env.JWT_SECRET,
-      {
-        expiresIn: "1d",
-      }
     );
 
     return res.status(200).json({
@@ -85,7 +82,7 @@ const postLogin = async (req, res) => {
         _id: existingUser._id,
         name: existingUser.name,
         email: existingUser.email,
-        
+
         role: existingUser.role,
       },
     });
@@ -114,20 +111,14 @@ const clerkAdminLogin = async (req, res) => {
     // Email ko clean + lowercase karo
     const normalizedEmail = email.trim().toLowerCase();
 
-    console.log(
-      "NORMALIZED EMAIL =>",
-      normalizedEmail
-    );
+    console.log("NORMALIZED EMAIL =>", normalizedEmail);
 
     // MongoDB me normalized email se user find karo
     const existingUser = await User.findOne({
       email: normalizedEmail,
     });
 
-    console.log(
-      "USER FOUND IN MONGODB =>",
-      existingUser
-    );
+    console.log("USER FOUND IN MONGODB =>", existingUser);
 
     if (!existingUser) {
       return res.status(404).json({
@@ -153,7 +144,7 @@ const clerkAdminLogin = async (req, res) => {
       process.env.JWT_SECRET,
       {
         expiresIn: "1d",
-      }
+      },
     );
 
     console.log("ADMIN LOGIN SUCCESS ✅");
@@ -168,12 +159,8 @@ const clerkAdminLogin = async (req, res) => {
         role: existingUser.role,
       },
     });
-
   } catch (error) {
-    console.error(
-      "CLERK ADMIN LOGIN ERROR =>",
-      error
-    );
+    console.error("CLERK ADMIN LOGIN ERROR =>", error);
 
     return res.status(500).json({
       message: "Server Error",
